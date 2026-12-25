@@ -4,11 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SRENIKA (SRNK) - Beli & Jual</title>
+<link rel="icon" type="image/webp" href="IMG-20261225-WA0021.webp">
+<link rel="apple-touch-icon" href="IMG-20261225-WA0021.webp">
+<meta property="og:image" content="IMG-20261225-WA0021.webp">
+<meta property="og:title" content="SRENIKA (SRNK)">
+<meta property="og:description" content="Beli dan jual token SRNK di Polygon">
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <style>
 *{box-sizing:border-box}
 body{font-family:sans-serif;background:#0b1020;color:#fff;margin:0;padding:20px}
 .card{max-width:440px;margin:auto;background:#151b33;padding:22px;border-radius:18px;box-shadow:0 10px 40px #0008}
+.logo{width:180px;height:180px;object-fit:cover;display:block;margin:0 auto 10px;border-radius:50%;border:3px solid #ffd54a}
 h1{text-align:center;color:#ffd54a;margin:4px 0}
 .sub{text-align:center;color:#aab;margin:0 0 14px}
 .price{text-align:center;background:#0b1020;border-radius:12px;padding:12px;line-height:1.7}
@@ -27,6 +33,7 @@ hr{border:1px solid #26305a;margin:18px 0}
 </head>
 <body>
 <div class="card">
+  <img class="logo" src="IMG-20261225-WA0021.webp" alt="Logo SRENIKA">
   <h1>SRENIKA</h1>
   <p class="sub">Token SRNK di jaringan Polygon</p>
 
@@ -67,16 +74,15 @@ hr{border:1px solid #26305a;margin:18px 0}
 <script>
 const SWAP  = "0x1cf95e551d5654c953F4DC4417A91Ebc073EBa9A";
 const TOKEN = "0x4FA006460595a90fa86b6a95fD56C12dcDDD9F51";
-const BUY_RATE  = 10000;   // 1 POL = 10.000 SRNK
-const SELL_RATE = 0.8;     // 10.000 SRNK = 0,8 POL
+const BUY_RATE  = 10000;
+const SELL_RATE = 0.8;
 
 const swapAbi = ["function buy() payable","function sell(uint256 amount)"];
 const erc20Abi = [
   "function approve(address spender,uint256 amount) returns(bool)",
   "function allowance(address owner,address spender) view returns(uint256)",
   "function balanceOf(address account) view returns(uint256)",
-  "function decimals() view returns(uint8)",
-  "function symbol() view returns(string)"
+  "function decimals() view returns(uint8)"
 ];
 
 let provider, signer, account, decimals = 18;
@@ -103,7 +109,7 @@ async function connect(){
   try{
     await window.ethereum.request({
       method:"wallet_switchEthereumChain",
-      params:[{chainId:"0x89"}] // Polygon
+      params:[{chainId:"0x89"}]
     });
   }catch(e){}
   signer = await provider.getSigner();
