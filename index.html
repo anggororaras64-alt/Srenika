@@ -12,28 +12,24 @@
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <style>
 *{box-sizing:border-box}
-body{font-family:sans-serif;background:#050816;color:#fff;margin:0;padding:0;padding-bottom:90px}
+body{font-family:sans-serif;background:#050816;color:#fff;margin:0;padding-bottom:90px}
 .app{max-width:420px;margin:auto;min-height:100vh;background:#0b1020;padding:0 16px 20px;position:relative;overflow:hidden}
 .app::before{content:"";position:absolute;top:0;left:0;right:0;height:280px;background:radial-gradient(circle at 50% 0%,rgba(255,213,74,.18),transparent 70%);pointer-events:none}
 .topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 0 4px;position:relative;z-index:1}
 .topbar button{background:#1a2347;color:#fff;width:38px;height:38px;padding:0;border-radius:10px;font-size:16px;margin:0}
-/* HEADER ALA BOT4X */
 .header{display:flex;align-items:center;gap:14px;padding:10px 0 6px;position:relative;z-index:1}
 .header img{width:92px;height:92px;object-fit:cover;border-radius:50%;border:3px solid #ffd54a;box-shadow:0 0 30px #ffd54a88;flex-shrink:0}
 .header h1{font-size:32px;margin:0;color:#ffd54a;letter-spacing:1px;line-height:1}
-.header .token{font-size:16px;letter-spacing:8px;color:#fff;margin:4px 0 0;font-weight:300}
+.header .token{font-size:16px;letter-spacing:8px;margin:4px 0 0;font-weight:300}
 .header p{font-size:12px;color:#aab;margin:6px 0 0}
 .badge{display:inline-block;background:#1e2a5a;color:#ffd54a;font-size:11px;padding:5px 10px;border-radius:20px;font-weight:bold;margin-top:6px}
-/* BALANCE CARD */
 .balance-card{background:linear-gradient(135deg,#1b2450,#151b33);border:1px solid #ffd54a55;border-radius:20px;padding:18px;margin:14px 0;position:relative;overflow:hidden}
-.balance-card::after{content:"↗";position:absolute;right:14px;top:34px;font-size:48px;color:#ffd54a33}
 .balance-card small{color:#aab}
 .balance-card .big{font-size:34px;font-weight:bold;margin:6px 0 0}
 .balance-card .unit{color:#ffd54a;font-size:20px}
 .balance-card .pol{color:#ffd54a;font-weight:bold;margin-top:4px}
 .price-row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #2a3566;font-size:13px}
 .price-row b{color:#ffd54a}
-/* TOMBOL BUY SELL BESAR */
 .big-btns{display:flex;gap:12px;margin:14px 0}
 .big-btns button{flex:1;padding:16px;font-size:18px;border-radius:14px}
 .buy-big{background:linear-gradient(#ffe27a,#ffb400);color:#111}
@@ -51,20 +47,22 @@ button:disabled{opacity:.5}
 a{color:#ffd54a}
 hr{border:1px solid #26305a;margin:18px 0}
 .hidden{display:none}
-/* HISTORY */
 .hist{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #26305a;font-size:14px}
-.hist:last-child{border-bottom:none}
-.hist .icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;margin-right:10px;flex-shrink:0}
+.hist .icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:10px;flex-shrink:0}
 .hist .up{background:#123f2e;color:#2ecc71}
 .hist .down{background:#4a1e1e;color:#ff7a59}
 .hist small{color:#aab;font-size:12px}
-/* BOTTOM NAV */
 .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:#10162e;border-top:1px solid #26305a;display:flex;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:10}
 .nav div{flex:1;text-align:center;font-size:11px;color:#aab;cursor:pointer}
 .nav div.active{color:#ffd54a;font-weight:bold}
 .nav span{display:block;font-size:20px}
 .nav .center{margin-top:-26px}
 .nav .center img{width:56px;height:56px;border-radius:50%;border:3px solid #ffd54a;object-fit:cover;background:#0b1020;box-shadow:0 0 20px #ffd54a88}
+.popup{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;overflow:auto;padding:16px}
+.popup-box{background:#151b33;color:#fff;border-radius:20px;padding:20px;max-width:420px;margin:20px auto}
+.bar{background:#222;height:10px;border-radius:10px;margin:6px 0 14px}
+.bar div{height:10px;border-radius:10px}
+#tv{height:380px}
 </style>
 </head>
 <body>
@@ -90,7 +88,7 @@ hr{border:1px solid #26305a;margin:18px 0}
     <div class="pol"><span id="balancePol">- POL</span></div>
     <div class="price-row">
       <span>1 POL = <b>10,000 SRNK</b></span>
-      <span style="color:#2ecc71;background:#123f2e;padding:4px 8px;border-radius:8px">▲ +2.47%</span>
+      <span id="hargaSRNK" style="color:#ffd54a">SRNK loading...</span>
     </div>
     <p class="small" id="pool" style="margin:10px 0 0"></p>
   </div>
@@ -103,6 +101,13 @@ hr{border:1px solid #26305a;margin:18px 0}
   <div class="big-btns">
     <button class="buy-big" onclick="showTab('buy');document.getElementById('panelBuy').scrollIntoView({behavior:'smooth'})">🛒 BUY</button>
     <button class="sell-big" onclick="showTab('sell');document.getElementById('panelSell').scrollIntoView({behavior:'smooth'})">⇄ SELL</button>
+  </div>
+
+  <div class="card hidden" id="panelMarket">
+    <h3 style="margin:0">📊 Market SRNK / POL</h3>
+    <p class="small">Chart Polygon (POL) dari TradingView. Harga SRNK = Harga POL ÷ 10.000<br>
+    <b id="hargaMarket" style="color:#ffd54a">Loading harga...</b></p>
+    <div id="tv"></div>
   </div>
 
   <div class="card" id="panelBuy">
@@ -122,13 +127,9 @@ hr{border:1px solid #26305a;margin:18px 0}
   <p id="status"></p>
 
   <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <h3 style="margin:0">Transaction History</h3>
-      <span style="color:#ffd54a;font-size:13px">See All ›</span>
-    </div>
+    <h3 style="margin:0">Transaction History</h3>
     <div id="historyList">
-      <div class="hist"><div style="display:flex;align-items:center"><span class="icon up">↓</span><div>Buy SRNK<br><small>Contoh - setelah beli akan muncul di sini</small></div></div><b style="color:#2ecc71">+2,500 SRNK</b></div>
-      <div class="hist"><div style="display:flex;align-items:center"><span class="icon down">↗</span><div>Sell SRNK<br><small>Contoh</small></div></div><b style="color:#ff7a59">-1,000 SRNK</b></div>
+      <div class="hist"><div style="display:flex;align-items:center"><span class="icon up">↓</span><div>Buy SRNK<br><small>Setelah beli akan muncul di sini</small></div></div><b style="color:#2ecc71">+2,500 SRNK</b></div>
     </div>
   </div>
 
@@ -142,156 +143,218 @@ hr{border:1px solid #26305a;margin:18px 0}
   <p class="small" style="text-align:center;margin-top:14px">Beli: <b>1 POL = 10.000 SRNK</b> • Jual: <b>10.000 SRNK = 0,8 POL</b></p>
 </div>
 
-<div class="nav">
-  <div class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>Home</div>
-  <div onclick="showTab('buy');document.getElementById('panelBuy').scrollIntoView({behavior:'smooth'})"><span>📊</span>Market</div>
-  <div class="center" onclick="connect()"><img src="IMG-20261225-WA0021.webp" alt="SRENIKA"></div>
-  <div onclick="connect()"><span>👛</span>Wallet</div>
-  <div onclick="addToken()"><span>👤</span>Profile</div>
+<div class="popup" id="tokenomics">
+  <div class="popup-box">
+    <h2 style="color:#ffd54a;text-align:center;margin:0">🪙 TOKENOMICS SRNK</h2>
+    <p style="text-align:center" class="small">SRENIKA • Polygon • Total 1.000.000.000 SRNK<br>Pajak 0% • Mint Tidak Ada 🔒</p>
+    <p>👥 Penjualan Publik: 40%<br><small>400.000.000 SRNK</small></p>
+    <div class="bar"><div style="width:40%;background:#ffd54a"></div></div>
+    <p>💧 Cadangan Swap / Likuiditas: 20%<br><small>200.000.000 SRNK</small></p>
+    <div class="bar"><div style="width:20%;background:#f1c40f"></div></div>
+    <p>🎁 Komunitas & Airdrop: 15%<br><small>150.000.000 SRNK</small></p>
+    <div class="bar"><div style="width:15%;background:#2ecc71"></div></div>
+    <p>📢 Marketing: 10%<br><small>100.000.000 SRNK</small></p>
+    <div class="bar"><div style="width:10%;background:#9b59b6"></div></div>
+    <p>🔒 Tim (Dikunci): 10%<br><small>100.000.000 SRNK</small></p>
+    <div class="bar"><div style="width:10%;background:#e74c3c"></div></div>
+    <p>💎 Cadangan Proyek: 5%<br><small>50.000.000 SRNK</small></p>
+    <div class="bar"><div style="width:5%;background:#e67e22"></div></div>
+    <p class="small">Harga Sale: 1 SRNK = 0,0001 POL<br>
+    Token: <a target="_blank" href="https://polygonscan.com/token/0x4FA006460595a90fa86b6a95fD56C12dcDDD9F51">0x4FA0...9F51</a><br>
+    Swap: <a target="_blank" href="https://polygonscan.com/address/0x1cf95e551d5654c953F4DC4417A91Ebc073EBa9A">0x1cf9...Ba9A</a></p>
+    <button onclick="addToken()">+ Tambah SRNK ke Wallet</button>
+    <button class="ghost" onclick="tutup('tokenomics')">Tutup</button>
+  </div>
 </div>
 
+<div class="popup" id="reward">
+  <div class="popup-box">
+    <div style="text-align:center;font-size:50px">🎁</div>
+    <h2 style="color:#ffd54a;text-align:center;margin:0">REWARD SRNK</h2>
+    <p style="text-align:center" class="small">Komunitas & Airdrop: 150.000.000 SRNK (15%)</p>
+    <div style="background:#0b1020;border-radius:14px;padding:14px;text-align:center">
+      <small>Reward Kamu</small>
+      <div style="font-size:28px;font-weight:bold;color:#ffd54a">0 SRNK</div>
+      <small id="walletReward">Connect Wallet dulu</small>
+    </div>
+    <h3 style="color:#ffd54a">Tugas Reward</h3>
+    <p>✅ Connect Wallet<br><small>+100 SRNK</small></p>
+    <p>🛒 Beli SRNK pertama kali<br><small>+1.000 SRNK</small></p>
+    <p>👥 Ajak teman pakai link kamu<br><small>+500 SRNK / teman yang beli</small></p>
+    <p>📢 Share SRNK ke Facebook / Telegram<br><small>+250 SRNK</small></p>
+    <h3 style="color:#ffd54a">Link Referral Kamu</h3>
+    <input id="linkRef" readonly value="Connect Wallet dulu">
+    <button class="ghost" onclick="copyRef()">📋 Copy Link Referral</button>
+    <button onclick="claimReward()">CLAIM REWARD</button>
+    <button class="ghost" onclick="tutup('reward')">Tutup</button>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>Home</div>
+  <div onclick="bukaMarket()"><span>📊</span>Market</div>
+  <div class="center" onclick="buka('tokenomics')"><img src="IMG-20261225-WA0021.webp" alt="Tokenomics SRNK"></div>
+  <div onclick="connect()"><span>👛</span>Wallet</div>
+  <div onclick="bukaReward()"><span>🎁</span>Reward</div>
+</div>
+
+<script src="https://s3.tradingview.com/tv.js"></script>
 <script>
-const SWAP  = "0x1cf95e551d5654c953F4DC4417A91Ebc073EBa9A";
-const TOKEN = "0x4FA006460595a90fa86b6a95fD56C12dcDDD9F51";
-const BUY_RATE  = 10000;
-const SELL_RATE = 0.8;
-
-const swapAbi = ["function buy() payable","function sell(uint256 amount)"];
-const erc20Abi = [
-  "function approve(address spender,uint256 amount) returns(bool)",
-  "function allowance(address owner,address spender) view returns(uint256)",
-  "function balanceOf(address account) view returns(uint256)",
-  "function decimals() view returns(uint8)"
-];
-
-let provider, signer, account, decimals = 18;
-
-function status(t){ document.getElementById("status").innerHTML = t; }
-function fmt(n){ return Number(n).toLocaleString("id-ID",{maximumFractionDigits:6}); }
-
+const SWAP="0x1cf95e551d5654c953F4DC4417A91Ebc073EBa9A";
+const TOKEN="0x4FA006460595a90fa86b6a95fD56C12dcDDD9F51";
+const BUY_RATE=10000;
+const SELL_RATE=0.8;
+const swapAbi=["function buy() payable","function sell(uint256 amount)"];
+const erc20Abi=["function approve(address spender,uint256 amount) returns(bool)","function allowance(address owner,address spender) view returns(uint256)","function balanceOf(address account) view returns(uint256)","function decimals() view returns(uint8)"];
+let provider,signer,account,decimals=18,chartLoaded=false;
+function status(t){document.getElementById("status").innerHTML=t;}
+function fmt(n){return Number(n).toLocaleString("id-ID",{maximumFractionDigits:6});}
+function buka(id){document.getElementById(id).style.display="block";}
+function tutup(id){document.getElementById(id).style.display="none";}
 function showTab(mode){
-  document.getElementById("panelBuy").classList.toggle("hidden", mode !== "buy");
-  document.getElementById("panelSell").classList.toggle("hidden", mode !== "sell");
+  document.getElementById("panelBuy").classList.toggle("hidden",mode!=="buy");
+  document.getElementById("panelSell").classList.toggle("hidden",mode!=="sell");
 }
-function addHistory(text, amount, isUp){
-  const list = document.getElementById("historyList");
-  const div = document.createElement("div");
-  div.className = "hist";
-  div.innerHTML = '<div style="display:flex;align-items:center"><span class="icon '+(isUp?'up':'down')+'">'+(isUp?'↓':'↗')+'</span><div>'+text+'<br><small>Baru saja</small></div></div><b style="color:'+(isUp?'#2ecc71':'#ff7a59')+'">'+amount+'</b>';
+function bukaMarket(){
+  const p=document.getElementById("panelMarket");
+  p.classList.remove("hidden");
+  p.scrollIntoView({behavior:"smooth"});
+  if(!chartLoaded){
+    chartLoaded=true;
+    new TradingView.widget({container_id:"tv",symbol:"BINANCE:POLUSDT",interval:"15",theme:"dark",style:"1",locale:"id",autosize:true,hide_side_toolbar:true,allow_symbol_change:false});
+  }
+  ambilHarga();
+}
+function bukaReward(){
+  buka("reward");
+  if(account){
+    document.getElementById("walletReward").innerText=account.slice(0,6)+"..."+account.slice(-4);
+    document.getElementById("linkRef").value=location.origin+location.pathname+"?ref="+account;
+  }
+}
+function copyRef(){
+  const i=document.getElementById("linkRef");
+  i.select();navigator.clipboard.writeText(i.value);
+  alert("Link referral dicopy!");
+}
+function claimReward(){
+  if(!account)return alert("Connect Wallet dulu");
+  alert("Reward kamu masih 0 SRNK. Selesaikan tugas dulu ya!");
+}
+async function ambilHarga(){
+  try{
+    const r=await fetch("https://api.coingecko.com/api/v3/simple/price?ids=polygon-ecosystem-token&vs_currencies=usd");
+    const d=await r.json();
+    const pol=d["polygon-ecosystem-token"].usd;
+    const srnk=pol/10000;
+    document.getElementById("hargaSRNK").innerText="SRNK $"+srnk.toFixed(8);
+    document.getElementById("hargaMarket").innerText="POL $"+pol.toFixed(4)+" • SRNK $"+srnk.toFixed(8);
+  }catch(e){}
+}
+ambilHarga();setInterval(ambilHarga,30000);
+function addHistory(text,amount,isUp){
+  const list=document.getElementById("historyList");
+  const div=document.createElement("div");
+  div.className="hist";
+  div.innerHTML='<div style="display:flex;align-items:center"><span class="icon '+(isUp?'up':'down')+'">'+(isUp?'↓':'↗')+'</span><div>'+text+'<br><small>Baru saja</small></div></div><b style="color:'+(isUp?'#2ecc71':'#ff7a59')+'">'+amount+'</b>';
   list.prepend(div);
 }
-
 function estimate(){
-  const b = parseFloat(document.getElementById("buyAmount").value);
-  document.getElementById("buyEst").innerText =
-    b > 0 ? "Kamu terima ± " + fmt(b * BUY_RATE) + " SRNK" : "";
-  const s = parseFloat(document.getElementById("sellAmount").value);
-  document.getElementById("sellEst").innerText =
-    s > 0 ? "Kamu terima ± " + fmt(s / BUY_RATE * SELL_RATE) + " POL" : "";
+  const b=parseFloat(document.getElementById("buyAmount").value);
+  document.getElementById("buyEst").innerText=b>0?"Kamu terima ± "+fmt(b*BUY_RATE)+" SRNK":"";
+  const s=parseFloat(document.getElementById("sellAmount").value);
+  document.getElementById("sellEst").innerText=s>0?"Kamu terima ± "+fmt(s/BUY_RATE*SELL_RATE)+" POL":"";
 }
-
 async function connect(){
   if(!window.ethereum){
     status("Wallet tidak terdeteksi. Buka halaman ini dari browser di dalam MetaMask / Trust Wallet.");
     return false;
   }
-  provider = new ethers.BrowserProvider(window.ethereum);
-  await provider.send("eth_requestAccounts", []);
+  provider=new ethers.BrowserProvider(window.ethereum);
+  await provider.send("eth_requestAccounts",[]);
   try{
-    await window.ethereum.request({ method:"wallet_switchEthereumChain", params:[{chainId:"0x89"}] });
+    await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]});
   }catch(e){
-    if(e.code === 4902){
-      await window.ethereum.request({
-        method:"wallet_addEthereumChain",
-        params:[{ chainId:"0x89", chainName:"Polygon Mainnet", nativeCurrency:{name:"POL", symbol:"POL", decimals:18}, rpcUrls:["https://polygon-rpc.com"], blockExplorerUrls:["https://polygonscan.com"] }]
-      });
+    if(e.code===4902){
+      await window.ethereum.request({method:"wallet_addEthereumChain",params:[{chainId:"0x89",chainName:"Polygon Mainnet",nativeCurrency:{name:"POL",symbol:"POL",decimals:18},rpcUrls:["https://polygon-rpc.com"],blockExplorerUrls:["https://polygonscan.com"]}]});
     }
   }
-  signer = await provider.getSigner();
-  account = await signer.getAddress();
-  document.getElementById("wallet").innerText = "Wallet: " + account;
-  document.getElementById("btnConnect").innerText = "Wallet Tersambung ✓";
-  document.getElementById("btnAddToken").disabled = false;
+  signer=await provider.getSigner();
+  account=await signer.getAddress();
+  document.getElementById("wallet").innerText="Wallet: "+account;
+  document.getElementById("btnConnect").innerText="Wallet Tersambung ✓";
+  document.getElementById("btnAddToken").disabled=false;
   await refresh();
   return true;
 }
-
 async function refresh(){
   try{
-    const token = new ethers.Contract(TOKEN, erc20Abi, provider);
-    decimals = await token.decimals();
-    const mySrnk = await token.balanceOf(account);
-    const myPol  = await provider.getBalance(account);
-    document.getElementById("balanceBig").innerText = fmt(ethers.formatUnits(mySrnk, decimals));
-    document.getElementById("balancePol").innerText = fmt(ethers.formatEther(myPol)) + " POL";
-    const stok = await token.balanceOf(SWAP);
-    const cadangan = await provider.getBalance(SWAP);
-    document.getElementById("pool").innerHTML =
-      "Stok swap: <b>" + fmt(ethers.formatUnits(stok, decimals)) + " SRNK</b> • Cadangan jual: <b>" + fmt(ethers.formatEther(cadangan)) + " POL</b>";
+    const token=new ethers.Contract(TOKEN,erc20Abi,provider);
+    decimals=await token.decimals();
+    const mySrnk=await token.balanceOf(account);
+    const myPol=await provider.getBalance(account);
+    document.getElementById("balanceBig").innerText=fmt(ethers.formatUnits(mySrnk,decimals));
+    document.getElementById("balancePol").innerText=fmt(ethers.formatEther(myPol))+" POL";
+    const stok=await token.balanceOf(SWAP);
+    const cadangan=await provider.getBalance(SWAP);
+    document.getElementById("pool").innerHTML="Stok swap: <b>"+fmt(ethers.formatUnits(stok,decimals))+" SRNK</b> • Cadangan jual: <b>"+fmt(ethers.formatEther(cadangan))+" POL</b>";
   }catch(e){}
 }
-
 async function addToken(){
-  if(!signer) return status("Connect Wallet dulu");
+  if(!signer){if(!(await connect()))return;}
   try{
-    await window.ethereum.request({
-      method:"wallet_watchAsset",
-      params:{type:"ERC20", options:{address:TOKEN, symbol:"SRNK", decimals:decimals, image: location.origin + "/IMG-20261225-WA0021.webp"}}
-    });
+    await window.ethereum.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:TOKEN,symbol:"SRNK",decimals:decimals,image:location.origin+"/IMG-20261225-WA0021.webp"}}});
     status("Token SRNK ditambahkan ke wallet");
-  }catch(e){ status("Gagal tambah token: " + e.message); }
+  }catch(e){status("Gagal tambah token: "+e.message);}
 }
-
 async function buy(){
-  const btn = document.getElementById("btnBuy");
+  const btn=document.getElementById("btnBuy");
   try{
-    if(!signer && !(await connect())) return;
-    const amount = document.getElementById("buyAmount").value;
-    if(!amount || parseFloat(amount) <= 0) return status("Isi jumlah POL dulu");
-    btn.disabled = true;
-    const swap = new ethers.Contract(SWAP, swapAbi, signer);
+    if(!signer&&!(await connect()))return;
+    const amount=document.getElementById("buyAmount").value;
+    if(!amount||parseFloat(amount)<=0)return status("Isi jumlah POL dulu");
+    btn.disabled=true;
+    const swap=new ethers.Contract(SWAP,swapAbi,signer);
     status("Konfirmasi pembelian di wallet...");
-    const tx = await swap.buy({value: ethers.parseEther(amount)});
-    status('Transaksi dikirim: <a target="_blank" href="https://polygonscan.com/tx/' + tx.hash + '">' + tx.hash + "</a>");
+    const tx=await swap.buy({value:ethers.parseEther(amount)});
+    status('Transaksi dikirim: <a target="_blank" href="https://polygonscan.com/tx/'+tx.hash+'">'+tx.hash+"</a>");
     await tx.wait();
     status("Berhasil beli SRNK");
-    addHistory("Buy SRNK", "+" + fmt(parseFloat(amount)*BUY_RATE) + " SRNK", true);
+    addHistory("Buy SRNK","+"+fmt(parseFloat(amount)*BUY_RATE)+" SRNK",true);
     await refresh();
-  }catch(e){ status("Gagal: " + (e.shortMessage || e.message)); }
-  finally{ btn.disabled = false; }
+  }catch(e){status("Gagal: "+(e.shortMessage||e.message));}
+  finally{btn.disabled=false;}
 }
-
 async function sell(){
-  const btn = document.getElementById("btnSell");
+  const btn=document.getElementById("btnSell");
   try{
-    if(!signer && !(await connect())) return;
-    const input = document.getElementById("sellAmount").value;
-    if(!input || parseFloat(input) <= 0) return status("Isi jumlah SRNK dulu");
-    btn.disabled = true;
-    const token = new ethers.Contract(TOKEN, erc20Abi, signer);
-    decimals = await token.decimals();
-    const amount = ethers.parseUnits(input, decimals);
-    const allowed = await token.allowance(account, SWAP);
-    if(allowed < amount){
+    if(!signer&&!(await connect()))return;
+    const input=document.getElementById("sellAmount").value;
+    if(!input||parseFloat(input)<=0)return status("Isi jumlah SRNK dulu");
+    btn.disabled=true;
+    const token=new ethers.Contract(TOKEN,erc20Abi,signer);
+    decimals=await token.decimals();
+    const amount=ethers.parseUnits(input,decimals);
+    const allowed=await token.allowance(account,SWAP);
+    if(allowed<amount){
       status("Langkah 1 dari 2: Approve, konfirmasi di wallet...");
-      const tx1 = await token.approve(SWAP, amount);
+      const tx1=await token.approve(SWAP,amount);
       await tx1.wait();
     }
-    const swap = new ethers.Contract(SWAP, swapAbi, signer);
+    const swap=new ethers.Contract(SWAP,swapAbi,signer);
     status("Langkah 2 dari 2: Jual, konfirmasi di wallet...");
-    const tx = await swap.sell(amount);
-    status('Transaksi dikirim: <a target="_blank" href="https://polygonscan.com/tx/' + tx.hash + '">' + tx.hash + "</a>");
+    const tx=await swap.sell(amount);
+    status('Transaksi dikirim: <a target="_blank" href="https://polygonscan.com/tx/'+tx.hash+'">'+tx.hash+"</a>");
     await tx.wait();
     status("Berhasil jual, POL masuk ke wallet kamu");
-    addHistory("Sell SRNK", "-" + fmt(parseFloat(input)) + " SRNK", false);
+    addHistory("Sell SRNK","-"+fmt(parseFloat(input))+" SRNK",false);
     await refresh();
-  }catch(e){ status("Gagal: " + (e.shortMessage || e.message)); }
-  finally{ btn.disabled = false; }
+  }catch(e){status("Gagal: "+(e.shortMessage||e.message));}
+  finally{btn.disabled=false;}
 }
-
 if(window.ethereum){
-  window.ethereum.on("accountsChanged", () => location.reload());
-  window.ethereum.on("chainChanged", () => location.reload());
+  window.ethereum.on("accountsChanged",()=>location.reload());
+  window.ethereum.on("chainChanged",()=>location.reload());
 }
 </script>
 </body>
