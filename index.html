@@ -101,7 +101,13 @@ a{color:#ffd54a}
     <button class="buy-big" onclick="bukaWallet('buy')">🛒 BUY</button>
     <button class="sell-big" onclick="bukaWallet('sell')">⇄ SELL</button>
   </div>
-  <div class="card" id="panelMarket" style="border:1px solid #ffd54a55">
+  <p id="status"></p>
+  <p class="small" style="text-align:center;margin-top:14px">Beli: <b>1 POL = 10.000 SRNK</b> • Jual: <b>10.000 SRNK = 0,8 POL</b></p>
+</div>
+
+<!-- MARKET: CUMA DI TOMBOL MARKET -->
+<div class="popup" id="marketPopup">
+  <div class="popup-box" style="border:1px solid #ffd54a55">
     <div class="small" id="infoHarga">Harga: <b style="color:#fff">1 POL = 10.000 SRNK</b></div>
     <div class="small" id="infoPol" style="color:#2ecc71">POL live: loading...</div>
     <div class="small">Stok Dijual</div>
@@ -114,11 +120,15 @@ a{color:#ffd54a}
     </div>
     <div id="tv"></div>
     <p class="small">Harga SRNK mengikuti Polygon: 1 POL = 10.000 SRNK • update tiap 5 detik</p>
+    <div class="big-btns">
+      <button class="buy-big" onclick="tutup('marketPopup');bukaWallet('buy')">🛒 BUY</button>
+      <button class="sell-big" onclick="tutup('marketPopup');bukaWallet('sell')">⇄ SELL</button>
+    </div>
+    <button class="ghost" onclick="tutup('marketPopup')">Tutup</button>
   </div>
-  <p id="status"></p>
-  <p class="small" style="text-align:center;margin-top:14px">Beli: <b>1 POL = 10.000 SRNK</b> • Jual: <b>10.000 SRNK = 0,8 POL</b></p>
 </div>
 
+<!-- WALLET -->
 <div class="popup" id="walletPopup">
   <div class="popup-box">
     <h2 style="color:#ffd54a;text-align:center;margin:0">👛 WALLET SRNK</h2>
@@ -162,6 +172,7 @@ a{color:#ffd54a}
   </div>
 </div>
 
+<!-- TOKENOMICS -->
 <div class="popup" id="tokenomics">
   <div class="popup-box">
     <h2 style="color:#ffd54a;text-align:center;margin:0">🪙 TOKENOMICS SRNK</h2>
@@ -184,6 +195,7 @@ a{color:#ffd54a}
   </div>
 </div>
 
+<!-- REWARD -->
 <div class="popup" id="reward">
   <div class="popup-box">
     <div style="text-align:center;font-size:50px">🎁</div>
@@ -209,7 +221,7 @@ a{color:#ffd54a}
 
 <div class="nav">
   <div class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>Home</div>
-  <div onclick="document.getElementById('panelMarket').scrollIntoView({behavior:'smooth'})"><span>📊</span>Market</div>
+  <div onclick="bukaMarket()"><span>📊</span>Market</div>
   <div class="center" onclick="buka('tokenomics')"><img src="IMG-20261225-WA0021.webp" alt="Tokenomics SRNK"></div>
   <div onclick="bukaWallet()"><span>👛</span>Wallet</div>
   <div onclick="bukaReward()"><span>🎁</span>Reward</div>
@@ -223,7 +235,7 @@ const BUY_RATE=10000;
 const SELL_RATE=0.8;
 const swapAbi=["function buy() payable","function sell(uint256 amount)"];
 const erc20Abi=["function approve(address spender,uint256 amount) returns(bool)","function allowance(address owner,address spender) view returns(uint256)","function balanceOf(address account) view returns(uint256)","function decimals() view returns(uint8)"];
-let provider,signer,account,decimals=18;
+let provider,signer,account,decimals=18,chartLoaded=false;
 function status(t){document.getElementById("status").innerHTML=t;}
 function fmt(n){return Number(n).toLocaleString("id-ID",{maximumFractionDigits:6});}
 function buka(id){document.getElementById(id).style.display="block";}
@@ -236,6 +248,11 @@ function bukaWallet(mode){
   buka("walletPopup");
   if(mode)showTab(mode);
   document.getElementById("walletDiPopup").innerText=account?"Wallet: "+account:"Wallet belum tersambung";
+}
+function bukaMarket(){
+  buka("marketPopup");
+  if(!chartLoaded){chartLoaded=true;gantiChart("POL");}
+  ambilHarga();ambilStok();
 }
 function copyAlamat(alamat,nama){
   navigator.clipboard.writeText(alamat);
@@ -288,11 +305,8 @@ async function ambilHarga(){
     document.getElementById("infoPol").innerHTML="POL live: $"+pol.toFixed(4)+" ("+(naik>=0?"▲ +":"▼ ")+naik.toFixed(2)+"% 24 jam) • update "+jam;
   }catch(e){}
 }
-window.addEventListener("load",function(){
-  gantiChart("POL");
-  ambilHarga();ambilStok();
-  setInterval(function(){ambilHarga();ambilStok();},5000);
-});
+ambilHarga();ambilStok();
+setInterval(function(){ambilHarga();ambilStok();},5000);
 function addHistory(text,amount,isUp){
   const list=document.getElementById("historyList");
   const div=document.createElement("div");
