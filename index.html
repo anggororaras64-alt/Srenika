@@ -272,4 +272,4 @@ import{createWallet,EIP1193}from"https://esm.sh/thirdweb@5/wallets";
 import{polygon}from"https://esm.sh/thirdweb@5/chains";
 const client=createThirdwebClient({clientId:"f43ae8f9ed195d5e00a6c6eb7e6940ba"});
 window.connectThirdweb=async()=>{for(let i=0;i<2;i++){try{Object.keys(localStorage).filter(k=>/walletconnect|wc@|thirdweb/i.test(k)).forEach(k=>localStorage.removeItem(k));const w=createWallet("io.metamask");await w.connect({client,chain:polygon,walletConnect:{optionalChains:[polygon]}});return EIP1193.toProvider({wallet:w,chain:polygon,client})}catch(e){if(i||!/UNIQUE|ProposalDao/i.test(e.message||""))throw e;await new Promise(r=>setTimeout(r,1000))}}};
-</script><script>document.querySelector(".hero").src="banner.png";document.querySelector(".logo").src="banner.png";document.querySelector(".tengah img").src="banner.png";</script></body></html>
+</script><script>const h=document.querySelector(".hero");h.src="banner.png";h.style.maxHeight="none";h.style.objectFit="contain";document.querySelector(".logo").src="banner.png";document.querySelector(".tengah img").src="banner.png";</script></body></html>
