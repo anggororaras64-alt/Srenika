@@ -1,47 +1,53 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SRENIKA (SRNK) - Buy & Sell</title>
-<link rel="icon" href="IMG-20261225-WA0021.webp">
+<link rel="icon" type="image/png" href="banner.png?v=3">
+<link rel="apple-touch-icon" href="banner.png?v=3">
+<meta name="theme-color" content="#0a0700">
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <style>
-*{box-sizing:border-box}body{font-family:Arial;background:radial-gradient(600px 300px at 50% -50px,rgba(56,189,248,.22),transparent),#00040d;color:#fff;margin:0;padding:10px 8px 96px}
-.wrap{max-width:480px;margin:auto}.card,.tk{background:linear-gradient(180deg,#071426,#020617);border:1px solid #155e8a;border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 0 22px rgba(56,189,248,.22)}
-.sell{border-color:#00c853}.sell button{background:linear-gradient(90deg,#00c853,#00e676)}
-.logo{width:64px;height:64px;object-fit:cover;border-radius:50%;display:block;margin:auto;border:2px solid #38bdf8;box-shadow:0 0 20px rgba(56,189,248,.6)}
-.hero{width:100%;max-height:210px;object-fit:cover;display:block;margin:10px 0;border-radius:18px;border:1px solid #155e8a}
-h1{text-align:center;color:#38bdf8;margin:8px 0 0;font-size:30px;letter-spacing:2px}
-.sub{text-align:center;color:#a5c8e8;font-size:12px;margin-top:4px}.big{font-size:24px;font-weight:bold;color:#7dd3fc}
-button,.btn{display:block;text-align:center;text-decoration:none;background:linear-gradient(90deg,#0369a1,#38bdf8,#0369a1);color:#fff;border:0;border-radius:14px;padding:13px;font-weight:bold;width:100%;margin-top:8px;cursor:pointer;font-size:15px}
-button:disabled{opacity:.5}.btn{background:#020617;color:#38bdf8;border:1px solid #155e8a}
+*{box-sizing:border-box}body{font-family:Arial;background:radial-gradient(600px 300px at 50% -60px,rgba(245,197,66,.35),transparent),radial-gradient(500px 260px at 50% 112%,rgba(245,197,66,.18),transparent),#0a0700;color:#fff;margin:0;padding:10px 8px 96px}
+.wrap{max-width:480px;margin:auto}
+.card,.tk{background:linear-gradient(155deg,#2a1f05,#0d0900 65%);border:1px solid rgba(245,197,66,.85);border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 18px 34px rgba(0,0,0,.8),0 4px 0 rgba(120,85,0,.7),inset 0 1px 0 rgba(255,236,170,.45),inset 0 -16px 26px rgba(0,0,0,.6)}
+.sell{border-color:#00c853}.sell button{background:linear-gradient(180deg,#7bf0b2,#00c853 55%,#007a33);color:#fff;box-shadow:0 7px 0 #004d20,0 15px 26px rgba(0,0,0,.65)}
+.logo{width:82px;height:82px;object-fit:cover;border-radius:50%;display:block;margin:10px auto 4px;padding:4px;background:conic-gradient(from 210deg,#7a5a00,#fff3c4,#3d2c00,#f5c542,#7a5a00);box-shadow:0 22px 38px rgba(0,0,0,.85),0 8px 0 #241a00,0 0 52px rgba(245,197,66,.75),inset 0 3px 5px rgba(255,255,255,.9);animation:logoFloat 3s ease-in-out infinite}
+@keyframes logoFloat{0%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}100%{transform:translateY(0) rotate(-2deg)}}
+.hero{width:100%;display:block;margin:10px 0;border-radius:18px;border:1px solid rgba(245,197,66,.85);box-shadow:0 18px 34px rgba(0,0,0,.8),0 0 34px rgba(245,197,66,.35)}
+h1{text-align:center;margin:8px 0 0;font-size:32px;letter-spacing:2px;font-weight:900;background:linear-gradient(180deg,#ffffff 0%,#fff3c4 28%,#f5c542 55%,#b8860b 82%,#ffe9a8 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 2px 0 #7a5a00) drop-shadow(0 5px 0 #3d2c00) drop-shadow(0 10px 18px rgba(0,0,0,.8)) drop-shadow(0 0 26px rgba(245,197,66,.55))}
+.sub{text-align:center;color:#ffe9a8;font-size:12px;margin-top:4px}.big{font-size:24px;font-weight:bold;color:#ffe9a8;text-shadow:0 2px 0 #7a5a00,0 6px 16px rgba(0,0,0,.7)}
+button,.btn{display:block;text-align:center;text-decoration:none;background:linear-gradient(180deg,#fff3c4 0%,#f5c542 48%,#d99a06 100%);color:#2a1c00;border:0;border-radius:14px;padding:13px;font-weight:bold;width:100%;margin-top:8px;cursor:pointer;font-size:15px;box-shadow:0 7px 0 #7a5a00,0 15px 26px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.95);transition:transform .08s,box-shadow .08s}
+button:active,.btn:active{transform:translateY(5px);box-shadow:0 2px 0 #7a5a00,0 8px 16px rgba(0,0,0,.55)}
+button:disabled{opacity:.5}.btn{background:linear-gradient(180deg,#2a1f05,#0d0900);color:#f5c542;border:1px solid rgba(245,197,66,.85);box-shadow:0 6px 0 #241a00,0 13px 22px rgba(0,0,0,.65)}
 .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.row .btn{font-size:12px;padding:9px 2px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.row2 button,.row2 .btn{font-size:12px;padding:9px 2px}
-input,select{width:100%;padding:13px;border-radius:14px;border:1px solid #155e8a;background:#00040d;color:#fff;font-size:16px;margin-top:6px}
-.small{font-size:13px;color:#c7dff5;line-height:1.45;margin:3px 0}
-.addr{font-size:10px;word-break:break-all;background:#00040d;padding:7px;border-radius:8px;margin-top:4px;border:1px dashed #155e8a;color:#7ee787}
-summary{cursor:pointer;color:#38bdf8;font-weight:bold}h3{margin:0 0 6px;color:#38bdf8}a{color:#38bdf8}.foot{text-align:center}
-.tk h2{text-align:center;color:#38bdf8;letter-spacing:3px;font-size:17px}
-.tk .row{display:flex;justify-content:space-between;border-bottom:1px solid #ffffff22;padding:5px 0;font-size:13px}
-.tk .row b{color:#7dd3fc}.bar{height:6px;background:#12263a;border-radius:4px;margin:3px 0 7px}.fill{height:100%;border-radius:4px}
-.chartBtn{flex:1;width:auto;margin:0;padding:8px 2px;background:#071426;color:#fff;border:1px solid #155e8a;font-size:13px}
-.chartBtn.aktif{background:#38bdf8;color:#000}.page{display:none}.page.aktif{display:block}
-.nav{position:fixed;left:0;right:0;bottom:0;background:#020617f7;border-top:1px solid #155e8a;display:flex;z-index:9;padding:6px 4px 10px}
-.nav button{flex:1;background:none;color:#8fb8d8;margin:0;padding:2px 0;font-size:11px}
-.nav button img{width:34px;height:34px;object-fit:cover;border-radius:10px;display:block;margin:0 auto 2px}
-.nav button span{display:block;font-size:22px;line-height:34px}.nav button.aktif{color:#38bdf8}
-.nav .tengah{flex:0 0 64px;height:64px;margin-top:-28px;border-radius:50%;background:#00040d;color:#38bdf8;font-size:9px;border:3px solid #38bdf8;overflow:hidden;padding:0}
-.nav .tengah img{width:100%;height:44px;border-radius:0;margin:0}
-#chart,#chartSrnk{border-radius:14px;overflow:hidden;border:1px solid #155e8a}
+input,select{width:100%;padding:13px;border-radius:14px;border:1px solid rgba(245,197,66,.85);background:linear-gradient(180deg,#000000,#1a1200);color:#fff;font-size:16px;margin-top:6px;box-shadow:inset 0 5px 12px rgba(0,0,0,.9);outline:none}
+.small{font-size:13px;color:#f3e2b3;line-height:1.45;margin:3px 0}
+#polLive{font-size:22px;font-weight:bold;color:#f5c542}
+.addr{font-size:10px;word-break:break-all;background:#000;padding:7px;border-radius:8px;margin-top:4px;border:1px dashed rgba(245,197,66,.85);color:#7ee787;box-shadow:inset 0 4px 10px rgba(0,0,0,.8)}
+summary{cursor:pointer;color:#f5c542;font-weight:bold}h3{margin:0 0 6px;color:#ffe9a8;text-shadow:0 2px 0 #3d2c00}a{color:#f5c542}.foot{text-align:center}
+.tk h2{text-align:center;color:#ffe9a8;letter-spacing:3px;font-size:17px}
+.tk .row{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(245,197,66,.6);padding:5px 0;font-size:13px}
+.tk .row b{color:#ffe9a8}.bar{height:8px;background:#241a00;border-radius:4px;margin:3px 0 7px;box-shadow:inset 0 2px 5px rgba(0,0,0,.8)}.fill{height:100%;border-radius:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.chartBtn{flex:1;width:auto;margin:0;padding:8px 2px;background:linear-gradient(180deg,#2a1f05,#0d0900);color:#ffe9a8;border:1px solid rgba(245,197,66,.85);font-size:13px;box-shadow:0 5px 0 #241a00}
+.chartBtn.aktif{background:linear-gradient(180deg,#fff3c4,#f5c542 55%,#d99a06);color:#2a1c00}.page{display:none}.page.aktif{display:block}
+.nav{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(180deg,#241a00,#050300);border-top:1px solid rgba(245,197,66,.9);display:flex;z-index:9;padding:6px 4px 10px;box-shadow:0 -14px 30px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,236,170,.4)}
+.nav button{flex:1;background:none;color:#c9a94e;margin:0;padding:2px 0;font-size:11px;box-shadow:none}
+.nav button:active{transform:none;box-shadow:none}
+.nav button span{display:block;font-size:22px;line-height:34px}.nav button.aktif{color:#fff;text-shadow:0 0 16px rgba(245,197,66,.95)}
+.nav .tengah{flex:0 0 66px;height:66px;margin-top:-30px;border-radius:50%;background:conic-gradient(from 210deg,#7a5a00,#fff3c4,#3d2c00,#f5c542,#7a5a00);color:#2a1c00;font-size:9px;border:none;overflow:hidden;padding:4px;box-shadow:0 18px 30px rgba(0,0,0,.85),0 7px 0 #241a00,0 0 38px rgba(245,197,66,.85)}
+.nav .tengah img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;margin:0}
+#chart,#chartSrnk{border-radius:14px;overflow:hidden;border:1px solid rgba(245,197,66,.85)}
 .langbar{display:flex;justify-content:flex-end;align-items:center;gap:6px}
-.langbar select{width:auto;padding:7px 10px;font-size:13px;margin:0;border-radius:999px;color:#38bdf8;font-weight:bold}
+.langbar select{width:auto;padding:7px 10px;font-size:13px;margin:0;border-radius:999px;color:#f5c542;font-weight:bold}
 </style></head><body><div class="wrap">
 <div class="langbar">🌐<select id="langSelect" onchange="setLang(this.value)">
 <option value="en">English</option><option value="id">Indonesia</option><option value="zh">中文</option><option value="ms">Melayu</option><option value="vi">Tiếng Việt</option>
 </select></div>
-<img class="logo" src="IMG-20261225-WA0021.webp"><h1>SRENIKA TOKEN</h1>
+<img class="logo" src="banner.png?v=3"><h1>SRENIKA TOKEN</h1>
 <div class="sub">SRNK • Polygon Network</div>
 
 <div class="page aktif" id="page-home">
-<img class="hero" src="IMG-20261225-WA0021.webp">
+<img class="hero" src="banner.png?v=3">
 <div class="card"><div class="small"><span data-k="price">Price</span>: <b id="price">Loading...</b> <span id="priceIdr"></span></div>
 <div class="small" id="polLive">POL live: loading...</div><div class="small" data-k="stock">Available Stock</div>
 <div class="big" id="stock">Loading...</div>
@@ -87,12 +93,12 @@ summary{cursor:pointer;color:#38bdf8;font-weight:bold}h3{margin:0 0 6px;color:#3
 <div class="row"><span>Tax</span><b>0%</b></div>
 <div class="row"><span>Mint</span><b>No Mint 🔒</b></div>
 <div class="addr" style="text-align:center">0x4FA006460595a90fa86b6a95fD56C12dcDDD9F51</div><h2>TOKENOMICS</h2>
-<div class="row"><span data-k="publicSale">Public Sale</span><b>40%</b></div><div class="bar"><div class="fill" style="width:40%;background:#38bdf8"></div></div>
-<div class="row"><span data-k="swapReserve">Swap Reserve / Liquidity</span><b>20%</b></div><div class="bar"><div class="fill" style="width:20%;background:#2563eb"></div></div>
+<div class="row"><span data-k="publicSale">Public Sale</span><b>40%</b></div><div class="bar"><div class="fill" style="width:40%;background:#f5c542"></div></div>
+<div class="row"><span data-k="swapReserve">Swap Reserve / Liquidity</span><b>20%</b></div><div class="bar"><div class="fill" style="width:20%;background:#b8860b"></div></div>
 <div class="row"><span data-k="communityAirdrop">Community &amp; Airdrop</span><b>15%</b></div><div class="bar"><div class="fill" style="width:15%;background:#00c853"></div></div>
 <div class="row"><span>Marketing</span><b>10%</b></div><div class="bar"><div class="fill" style="width:10%;background:#9b59b6"></div></div>
 <div class="row"><span data-k="teamLocked">Team (Locked)</span><b>10%</b></div><div class="bar"><div class="fill" style="width:10%;background:#ff5252"></div></div>
-<div class="row"><span data-k="projectReserve">Project Reserve</span><b>5%</b></div><div class="bar"><div class="fill" style="width:5%;background:#f59e0b"></div></div></div>
+<div class="row"><span data-k="projectReserve">Project Reserve</span><b>5%</b></div><div class="bar"><div class="fill" style="width:5%;background:#ff8f00"></div></div></div>
 <div class="card"><h3 data-k="addTokenTitle">Add Token to Wallet</h3>
 <div class="row2"><button onclick="addPolygon()" data-k="addNetwork">1. Polygon Network</button>
 <button onclick="addToken()" data-k="addTokenAuto">2. Add Token Automatically</button></div>
@@ -132,18 +138,15 @@ summary{cursor:pointer;color:#38bdf8;font-weight:bold}h3{margin:0 0 6px;color:#3
 <div class="nav">
 <button class="aktif" onclick="bukaPage('home',this)"><span>🏠</span>Home</button>
 <button onclick="bukaPage('wallet',this)"><span>👛</span>Wallet</button>
-<button class="tengah" onclick="bukaPage('tokenomic',this)"><img src="IMG-20261225-WA0021.webp"></button>
+<button class="tengah" onclick="bukaPage('tokenomic',this)"><img src="banner.png?v=3"></button>
 <button onclick="bukaPage('network',this)"><span>🌐</span>Network</button>
 <button onclick="bukaPage('reward',this)"><span>🎁</span>Reward</button></div>
 
 <script>
 const LANG={
-en:{connectInfo:"🦊 Chrome: Connect Wallet for <b>MetaMask</b>.<br>⚠️ Failed to connect? Open your wallet app (Trust, TokenPocket, etc.), go to its <b>Browser / Discover</b>, paste the SRNK link, and connect from there.",price:"Price",stock:"Available Stock",chart:"📈 Live Crypto Chart",update:"updates every 5 seconds",balance:"Your Balance",cantConnect:"Can't connect? Click here",cantConnectText:"Copy the link, open MetaMask/Trust/TokenPocket, go to Browser/Discover, paste it, then Connect.",copyWeb:"📋 Copy Website Link",howBuyTitle:"🛒 How to Buy SRNK",howBuy:"1. Click <b>Connect Wallet</b>, network <b>Polygon</b>.<br>2. Prepare <b>POL</b> balance + gas fee.<br>3. Enter POL amount in <b>Buy SRNK</b>, e.g. 0.01.<br>4. Click <b>Buy SRNK</b>, confirm in wallet.<br>5. Token not visible? <b>SRNK</b> menu below → <b>Add Token to Wallet</b>.",howBuy2:"Sell directly on this website.",addTokenTitle:"Add Token to Wallet",addNetwork:"1. Polygon Network",addTokenAuto:"2. Add Token Automatically",manual:"Manual way",manualText:"Wallet → <b>Polygon</b> → <b>Import Token</b> → <b>Custom Token</b> → paste address, symbol <b>SRNK</b>, decimals <b>18</b>.",copyTokenAddr:"Copy Token Address",bewareFake:"⚠️ Beware of fake tokens.",networkText:"Connect your wallet first so the link uses your wallet address.",copyMyLink:"📋 Copy My Link",officialContracts:"🔎 Official SRNK Contracts",copy:"📋 Copy",dontSend:"⚠️ Do not send POL / SRNK manually.",footText:"SRENIKA token on Polygon network 🙏",rewardTitle:"🎁 Community Reward",rewardWarn:"⚠️ SRNK does not guarantee profit. Prices can go up and down.",publicSale:"Public Sale",swapReserve:"Swap Reserve / Liquidity",communityAirdrop:"Community & Airdrop",teamLocked:"Team (Locked)",projectReserve:"Project Reserve",taskBuy:"Buy SRNK for the first time",taskInvite:"Invite friends with your link",taskInviteSub:"+500 SRNK / friend who buys",taskShare:"Share SRNK to Facebook / Telegram",failLoad:"Failed to load, refresh",youReceive:"You receive",estimateReceive:"Estimated receive",copied:"Copied",copyManual:"Copy manually:",connecting:"Connecting...",connectNotReady:"Connect system not ready, wait 3 seconds",failConnect:"Failed to connect: ",cancelled:"Cancelled in wallet.",insufficientPol:"Insufficient POL balance + gas fee.",txSentCheck:"Transaction sent, check wallet history.",failed:"Failed: ",fillPol:"Enter POL amount first, e.g. 0.01",fillBot:"Enter SRNK amount first",confirmWallet:"Confirm in wallet...",processing:"Processing...",sent:"Sent",buySuccess:"Success! SRNK received in wallet.",sellSuccess:"Success! POL received in wallet.",insufficientBot:"Insufficient SRNK balance.",approveStep:"1/2 approve token...",sellStep:"2/2 confirm sale...",sellNow:"Sell Now",openInWallet:"Open in MetaMask/Trust/TokenPocket browser",polygonActive:"Polygon active",tokenAdded:"SRNK added",fromLink:"You came from link: ",failChart:"Failed to load SRNK chart",amountPol:"POL amount, e.g. 0.01",amountBot:"SRNK amount, e.g. 10000",hours24:"24 hours",swapClosed:"SWAP CLOSED"},
-id:{connectInfo:"🦊 Chrome: Connect Wallet untuk <b>MetaMask</b>.<br>⚠️ Gagal tersambung? Buka aplikasi wallet kamu (Trust, TokenPocket, dll), masuk menu <b>Browser / Discover</b>, tempel link SRNK, lalu connect dari sana.",price:"Harga",stock:"Stok Dijual",chart:"📈 Chart Live Crypto",update:"update tiap 5 detik",balance:"Saldo Anda",cantConnect:"Connect tidak bisa? Klik di sini",cantConnectText:"Salin link, buka MetaMask/Trust/TokenPocket, menu Browser/Discover, tempel, lalu Connect.",copyWeb:"📋 Salin Link Website",howBuyTitle:"🛒 Cara Beli SRNK",howBuy:"1. Klik <b>Connect Wallet</b>, jaringan <b>Polygon</b>.<br>2. Siapkan saldo <b>POL</b> + gas fee.<br>3. Isi jumlah POL di <b>Buy SRNK</b>, contoh 0.01.<br>4. Klik <b>Buy SRNK</b>, konfirmasi di wallet.<br>5. Token belum kelihatan? Menu <b>SRNK</b> di bawah → <b>Tambah Token ke Wallet</b>.",howBuy2:"Jual langsung di web ini.",addTokenTitle:"Tambah Token ke Wallet",addNetwork:"1. Jaringan Polygon",addTokenAuto:"2. Token Otomatis",manual:"Cara manual",manualText:"Wallet → <b>Polygon</b> → <b>Import Token</b> → <b>Custom Token</b> → tempel alamat, simbol <b>SRNK</b>, desimal <b>18</b>.",copyTokenAddr:"Salin Alamat Token",bewareFake:"⚠️ Hati-hati token palsu.",networkText:"Connect wallet dulu biar link memakai alamat wallet kamu.",copyMyLink:"📋 Salin Link Saya",officialContracts:"🔎 Kontrak Resmi SRNK",copy:"📋 Salin",dontSend:"⚠️ Jangan kirim POL / SRNK manual.",footText:"Token SRENIKA di jaringan Polygon 🙏",rewardTitle:"🎁 Reward Komunitas",rewardWarn:"⚠️ SRNK tidak menjanjikan keuntungan pasti. Harga bisa naik turun.",publicSale:"Penjualan Publik",swapReserve:"Cadangan Swap / Likuiditas",communityAirdrop:"Komunitas & Airdrop",teamLocked:"Tim (Dikunci)",projectReserve:"Cadangan Proyek",taskBuy:"Beli SRNK pertama kali",taskInvite:"Ajak teman pakai link kamu",taskInviteSub:"+500 SRNK / teman yang beli",taskShare:"Share SRNK ke Facebook / Telegram",failLoad:"Gagal memuat, refresh",youReceive:"Kamu terima",estimateReceive:"Perkiraan terima",copied:"Disalin",copyManual:"Salin manual:",connecting:"Menghubungkan...",connectNotReady:"Sistem connect belum siap, tunggu 3 detik",failConnect:"Gagal connect: ",cancelled:"Dibatalkan di wallet.",insufficientPol:"Saldo POL tidak cukup + gas fee.",txSentCheck:"Transaksi terkirim, cek riwayat wallet.",failed:"Gagal: ",fillPol:"Isi jumlah POL dulu, contoh 0.01",fillBot:"Isi jumlah SRNK dulu",confirmWallet:"Konfirmasi di wallet...",processing:"Memproses...",sent:"Terkirim",buySuccess:"Berhasil! SRNK masuk wallet.",sellSuccess:"Berhasil! POL masuk wallet.",insufficientBot:"Saldo SRNK tidak cukup.",approveStep:"1/2 setujui token...",sellStep:"2/2 konfirmasi penjualan...",sellNow:"Jual Sekarang",openInWallet:"Buka di browser MetaMask/Trust/TokenPocket",polygonActive:"Polygon aktif",tokenAdded:"SRNK ditambahkan",fromLink:"Kamu datang dari link: ",failChart:"Gagal memuat chart SRNK",amountPol:"Jumlah POL, contoh 0.01",amountBot:"Jumlah SRNK, contoh 10000",hours24:"24 jam",swapClosed:"SWAP DITUTUP"},
-zh:{connectInfo:"🦊 Chrome：Connect Wallet 用于 <b>MetaMask</b>。<br>⚠️ 连接失败？打开钱包应用（Trust、TokenPocket 等），进入 <b>Browser / Discover</b>，粘贴 SRNK 链接并连接。",price:"价格",stock:"可售库存",chart:"📈 加密货币实时图表",update:"每5秒更新",balance:"您的余额",cantConnect:"无法连接？点击这里",cantConnectText:"复制链接，打开 MetaMask/Trust/TokenPocket，进入 Browser/Discover，粘贴后连接。",copyWeb:"📋 复制网站链接",howBuyTitle:"🛒 如何购买 SRNK",howBuy:"1. 点击 <b>Connect Wallet</b>，网络 <b>Polygon</b>。<br>2. 准备 <b>POL</b> 余额 + 燃气费。<br>3. 在 <b>Buy SRNK</b> 输入 POL 数量，例如 0.01。<br>4. 点击 <b>Buy SRNK</b>，在钱包确认。<br>5. 看不到代币？下方 <b>SRNK</b> 菜单 → <b>添加代币到钱包</b>。",howBuy2:"直接在本网站出售。",addTokenTitle:"添加代币到钱包",addNetwork:"1. Polygon 网络",addTokenAuto:"2. 自动添加代币",manual:"手动方式",manualText:"钱包 → <b>Polygon</b> → <b>Import Token</b> → <b>Custom Token</b> → 粘贴地址，符号 <b>SRNK</b>，小数 <b>18</b>。",copyTokenAddr:"复制代币地址",bewareFake:"⚠️ 小心假代币。",networkText:"先连接钱包，链接将使用您的钱包地址。",copyMyLink:"📋 复制我的链接",officialContracts:"🔎 SRNK 官方合约",copy:"📋 复制",dontSend:"⚠️ 不要手动发送 POL / SRNK。",footText:"Polygon 网络上的 SRENIKA 代币 🙏",rewardTitle:"🎁 社区奖励",rewardWarn:"⚠️ SRNK 不保证盈利。价格可能涨跌。",publicSale:"公开销售",swapReserve:"Swap 储备 / 流动性",communityAirdrop:"社区与空投",teamLocked:"团队（锁定）",projectReserve:"项目储备",taskBuy:"首次购买 SRNK",taskInvite:"用您的链接邀请朋友",taskInviteSub:"+500 SRNK / 每位购买的朋友",taskShare:"分享 SRNK 到 Facebook / Telegram",failLoad:"加载失败，请刷新",youReceive:"您将收到",estimateReceive:"预计收到",copied:"已复制",copyManual:"手动复制：",connecting:"连接中...",connectNotReady:"连接系统未就绪，等待3秒",failConnect:"连接失败：",cancelled:"已在钱包取消。",insufficientPol:"POL 余额不足 + 燃气费。",txSentCheck:"交易已发送，请查看钱包记录。",failed:"失败：",fillPol:"先输入 POL 数量，例如 0.01",fillBot:"先输入 SRNK 数量",confirmWallet:"在钱包确认...",processing:"处理中...",sent:"已发送",buySuccess:"成功！SRNK 已到钱包。",sellSuccess:"成功！POL 已到钱包。",insufficientBot:"SRNK 余额不足。",approveStep:"1/2 批准代币...",sellStep:"2/2 确认出售...",sellNow:"立即出售",openInWallet:"在 MetaMask/Trust/TokenPocket 浏览器打开",polygonActive:"Polygon 已激活",tokenAdded:"SRNK 已添加",fromLink:"您来自链接：",failChart:"SRNK 图表加载失败",amountPol:"POL 数量，例如 0.01",amountBot:"SRNK 数量，例如 10000",hours24:"24小时",swapClosed:"SWAP 已关闭"},
-ms:{connectInfo:"🦊 Chrome: Connect Wallet untuk <b>MetaMask</b>.<br>⚠️ Gagal bersambung? Buka aplikasi wallet anda (Trust, TokenPocket, dll), masuk menu <b>Browser / Discover</b>, tampal pautan SRNK, kemudian connect dari sana.",price:"Harga",stock:"Stok Dijual",chart:"📈 Carta Kripto Langsung",update:"kemas kini setiap 5 saat",balance:"Baki Anda",cantConnect:"Tidak boleh sambung? Klik di sini",cantConnectText:"Salin pautan, buka MetaMask/Trust/TokenPocket, menu Browser/Discover, tampal, kemudian Connect.",copyWeb:"📋 Salin Pautan Laman Web",howBuyTitle:"🛒 Cara Beli SRNK",howBuy:"1. Klik <b>Connect Wallet</b>, rangkaian <b>Polygon</b>.<br>2. Sediakan baki <b>POL</b> + gas fee.<br>3. Isi jumlah POL di <b>Buy SRNK</b>, contoh 0.01.<br>4. Klik <b>Buy SRNK</b>, sahkan di wallet.<br>5. Token belum nampak? Menu <b>SRNK</b> di bawah → <b>Tambah Token ke Wallet</b>.",howBuy2:"Jual terus di laman web ini.",addTokenTitle:"Tambah Token ke Wallet",addNetwork:"1. Rangkaian Polygon",addTokenAuto:"2. Token Automatik",manual:"Cara manual",manualText:"Wallet → <b>Polygon</b> → <b>Import Token</b> → <b>Custom Token</b> → tampal alamat, simbol <b>SRNK</b>, desimal <b>18</b>.",copyTokenAddr:"Salin Alamat Token",bewareFake:"⚠️ Berhati-hati token palsu.",networkText:"Sambung wallet dahulu supaya pautan guna alamat wallet anda.",copyMyLink:"📋 Salin Pautan Saya",officialContracts:"🔎 Kontrak Rasmi SRNK",copy:"📋 Salin",dontSend:"⚠️ Jangan hantar POL / SRNK manual.",footText:"Token SRENIKA di rangkaian Polygon 🙏",rewardTitle:"🎁 Ganjaran Komuniti",rewardWarn:"⚠️ SRNK tidak menjanjikan keuntungan pasti. Harga boleh naik turun.",publicSale:"Jualan Awam",swapReserve:"Rizab Swap / Kecairan",communityAirdrop:"Komuniti & Airdrop",teamLocked:"Pasukan (Dikunci)",projectReserve:"Rizab Projek",taskBuy:"Beli SRNK kali pertama",taskInvite:"Ajak kawan guna pautan anda",taskInviteSub:"+500 SRNK / kawan yang beli",taskShare:"Kongsi SRNK ke Facebook / Telegram",failLoad:"Gagal memuatkan, refresh",youReceive:"Anda terima",estimateReceive:"Anggaran terima",copied:"Disalin",copyManual:"Salin manual:",connecting:"Menyambung...",connectNotReady:"Sistem connect belum siap, tunggu 3 saat",failConnect:"Gagal sambung: ",cancelled:"Dibatalkan di wallet.",insufficientPol:"Baki POL tidak cukup + gas fee.",txSentCheck:"Transaksi dihantar, semak sejarah wallet.",failed:"Gagal: ",fillPol:"Isi jumlah POL dahulu, contoh 0.01",fillBot:"Isi jumlah SRNK dahulu",confirmWallet:"Sahkan di wallet...",processing:"Memproses...",sent:"Dihantar",buySuccess:"Berjaya! SRNK masuk wallet.",sellSuccess:"Berjaya! POL masuk wallet.",insufficientBot:"Baki SRNK tidak cukup.",approveStep:"1/2 luluskan token...",sellStep:"2/2 sahkan jualan...",sellNow:"Jual Sekarang",openInWallet:"Buka di browser MetaMask/Trust/TokenPocket",polygonActive:"Polygon aktif",tokenAdded:"SRNK ditambah",fromLink:"Anda datang dari pautan: ",failChart:"Gagal memuatkan carta SRNK",amountPol:"Jumlah POL, contoh 0.01",amountBot:"Jumlah SRNK, contoh 10000",hours24:"24 jam",swapClosed:"SWAP DITUTUP"},
-vi:{connectInfo:"🦊 Chrome: Connect Wallet cho <b>MetaMask</b>.<br>⚠️ Kết nối thất bại? Mở ứng dụng ví (Trust, TokenPocket, v.v.), vào <b>Browser / Discover</b>, dán liên kết SRNK và kết nối từ đó.",price:"Giá",stock:"Số lượng đang bán",chart:"📈 Biểu đồ Crypto trực tiếp",update:"cập nhật mỗi 5 giây",balance:"Số dư của bạn",cantConnect:"Không kết nối được? Nhấn vào đây",cantConnectText:"Sao chép liên kết, mở MetaMask/Trust/TokenPocket, vào Browser/Discover, dán, rồi Connect.",copyWeb:"📋 Sao chép liên kết website",howBuyTitle:"🛒 Cách mua SRNK",howBuy:"1. Nhấn <b>Connect Wallet</b>, mạng <b>Polygon</b>.<br>2. Chuẩn bị số dư <b>POL</b> + phí gas.<br>3. Nhập số POL ở <b>Buy SRNK</b>, ví dụ 0.01.<br>4. Nhấn <b>Buy SRNK</b>, xác nhận trong ví.<br>5. Chưa thấy token? Menu <b>SRNK</b> bên dưới → <b>Thêm Token vào Ví</b>.",howBuy2:"Bán trực tiếp trên website này.",addTokenTitle:"Thêm Token vào Ví",addNetwork:"1. Mạng Polygon",addTokenAuto:"2. Thêm Token tự động",manual:"Cách thủ công",manualText:"Ví → <b>Polygon</b> → <b>Import Token</b> → <b>Custom Token</b> → dán địa chỉ, ký hiệu <b>SRNK</b>, thập phân <b>18</b>.",copyTokenAddr:"Sao chép địa chỉ Token",bewareFake:"⚠️ Cẩn thận token giả.",networkText:"Kết nối ví trước để liên kết dùng địa chỉ ví của bạn.",copyMyLink:"📋 Sao chép liên kết của tôi",officialContracts:"🔎 Hợp đồng chính thức SRNK",copy:"📋 Sao chép",dontSend:"⚠️ Đừng gửi POL / SRNK thủ công.",footText:"Token SRENIKA trên mạng Polygon 🙏",rewardTitle:"🎁 Phần thưởng cộng đồng",rewardWarn:"⚠️ SRNK không đảm bảo lợi nhuận. Giá có thể tăng giảm.",publicSale:"Bán công khai",swapReserve:"Dự trữ Swap / Thanh khoản",communityAirdrop:"Cộng đồng & Airdrop",teamLocked:"Đội ngũ (Đã khóa)",projectReserve:"Dự trữ dự án",taskBuy:"Mua SRNK lần đầu",taskInvite:"Mời bạn bè bằng liên kết của bạn",taskInviteSub:"+500 SRNK / bạn bè mua",taskShare:"Chia sẻ SRNK lên Facebook / Telegram",failLoad:"Tải thất bại, hãy làm mới",youReceive:"Bạn nhận",estimateReceive:"Dự kiến nhận",copied:"Đã sao chép",copyManual:"Sao chép thủ công:",connecting:"Đang kết nối...",connectNotReady:"Hệ thống kết nối chưa sẵn sàng, đợi 3 giây",failConnect:"Kết nối thất bại: ",cancelled:"Đã hủy trong ví.",insufficientPol:"Số dư POL không đủ + phí gas.",txSentCheck:"Giao dịch đã gửi, kiểm tra lịch sử ví.",failed:"Thất bại: ",fillPol:"Nhập số POL trước, ví dụ 0.01",fillBot:"Nhập số SRNK trước",confirmWallet:"Xác nhận trong ví...",processing:"Đang xử lý...",sent:"Đã gửi",buySuccess:"Thành công! SRNK đã vào ví.",sellSuccess:"Thành công! POL đã vào ví.",insufficientBot:"Số dư SRNK không đủ.",approveStep:"1/2 phê duyệt token...",sellStep:"2/2 xác nhận bán...",sellNow:"Bán ngay",openInWallet:"Mở trong trình duyệt MetaMask/Trust/TokenPocket",polygonActive:"Polygon đang hoạt động",tokenAdded:"Đã thêm SRNK",fromLink:"Bạn đến từ liên kết: ",failChart:"Không tải được biểu đồ SRNK",amountPol:"Số POL, ví dụ 0.01",amountBot:"Số SRNK, ví dụ 10000",hours24:"24 giờ",swapClosed:"SWAP ĐÃ ĐÓNG"}
-};
+en:{connectInfo:"🦊 Chrome: Connect Wallet for <b>MetaMask</b>.<br>⚠️ Failed to connect? Open your wallet app (Trust, TokenPocket, etc.), go to its <b>Browser / Discover</b>, paste the SRNK link, and connect from there.",price:"Price",stock:"Available Stock",chart:"📈 Live Crypto Chart",update:"updates every 5 seconds",balance:"Your Balance",cantConnect:"Can't connect? Click here",cantConnectText:"Copy the link, open MetaMask/Trust/TokenPocket, go to Browser/Discover, paste it, then Connect.",copyWeb:"📋 Copy Website Link",howBuyTitle:"🛒 How to Buy SRNK",howBuy:"1. Click <b>Connect Wallet</b>, network <b>Polygon</b>.<br>2. Prepare <b>POL</b> balance + gas fee.<br>3. Enter POL amount in <b>Buy SRNK</b>, e.g. 0.01.<br>4. Click <b>Buy SRNK</b>, confirm in wallet.<br>5. Token not visible? <b>SRNK</b> menu below → <b>Add Token to Wallet</b>.",howBuy2:"Sell directly on this website.",addTokenTitle:"Add Token to Wallet",addNetwork:"1. Polygon Network",addTokenAuto:"2. Add Token Automatically",manual:"Manual way",manualText:"Wallet → <b>Polygon</b> → <b>Import Token</b> → <b>Custom Token</b> → paste address, symbol <b>SRNK</b>, decimals <b>18</b>.",copyTokenAddr:"Copy Token Address",bewareFake:"⚠️ Beware of fake tokens.",networkText:"Connect your wallet first so the link uses your wallet address.",copyMyLink:"📋 Copy My Link",officialContracts:"🔎 Official SRNK Contracts",copy:"📋 Copy",dontSend:"⚠️ Do not send POL / SRNK manually.",footText:"SRENIKA token on Polygon network 🙏",rewardTitle:"🎁 Community Reward",rewardWarn:"⚠️ SRNK does not guarantee profit. Prices can go up and down.",publicSale:"Public Sale",swapReserve:"Swap Reserve / Liquidity",communityAirdrop:"Community & Airdrop",teamLocked:"Team (Locked)",projectReserve:"Project Reserve",taskBuy:"Buy SRNK for the first time",taskInvite:"Invite friends with your link",taskInviteSub:"+500 SRNK / friend who buys",taskShare:"Share SRNK to Facebook / Telegram",failLoad:"Failed to load, refresh",youReceive:"You receive",estimateReceive:"Estimated receive",copied:"Copied",copyManual:"Copy manually:",connecting:"Connecting...",connectNotReady:"Open this website inside your wallet browser (MetaMask/Trust/TokenPocket), then Connect.",failConnect:"Failed to connect: ",cancelled:"Cancelled in wallet.",insufficientPol:"Insufficient POL balance + gas fee.",txSentCheck:"Transaction sent, check wallet history.",failed:"Failed: ",fillPol:"Enter POL amount first, e.g. 0.01",fillBot:"Enter SRNK amount first",confirmWallet:"Confirm in wallet...",processing:"Processing...",sent:"Sent",buySuccess:"Success! SRNK received in wallet.",sellSuccess:"Success! POL received in wallet.",insufficientBot:"Insufficient SRNK balance.",approveStep:"1/2 approve token...",sellStep:"2/2 confirm sale...",sellNow:"Sell Now",openInWallet:"Open in MetaMask/Trust/TokenPocket browser",polygonActive:"Polygon active",tokenAdded:"SRNK added",fromLink:"You came from link: ",failChart:"Failed to load SRNK chart",amountPol:"POL amount, e.g. 0.01",amountBot:"SRNK amount, e.g. 10000",hours24:"24 hours",swapClosed:"SWAP CLOSED"},
+id:{connectInfo:"🦊 Chrome: Connect Wallet untuk <b>MetaMask</b>.<br>⚠️ Gagal tersambung? Buka aplikasi wallet kamu (Trust, TokenPocket, dll), masuk menu <b>Browser / Discover</b>, tempel link SRNK, lalu connect dari sana.",price:"Harga",stock:"Stok Dijual",chart:"📈 Chart Live Crypto",update:"update tiap 5 detik",balance:"Saldo Anda",cantConnect:"Connect tidak bisa? Klik di sini",cantConnectText:"Salin link, buka MetaMask/Trust/TokenPocket, menu Browser/Discover, tempel, lalu Connect.",copyWeb:"📋 Salin Link Website",howBuyTitle:"🛒 Cara Beli SRNK",howBuy:"1. Klik <b>Connect Wallet</b>, jaringan <b>Polygon</b>.<br>2. Siapkan saldo <b>POL</b> + gas fee.<br>3. Isi jumlah POL di <b>Buy SRNK</b>, contoh 0.01.<br>4. Klik <b>Buy SRNK</b>, konfirmasi di wallet.<br>5. Token belum kelihatan? Menu <b>SRNK</b> di bawah → <b>Tambah Token ke Wallet</b>.",howBuy2:"Jual langsung di web ini.",addTokenTitle:"Tambah Token ke Wallet",addNetwork:"1. Jaringan Polygon",addTokenAuto:"2. Token Otomatis",manual:"Cara manual",manualText:"Wallet → <b>Polygon</b> → <b>Import Token</b> → <b>Custom Token</b> → tempel alamat, simbol <b>SRNK</b>, desimal <b>18</b>.",copyTokenAddr:"Salin Alamat Token",bewareFake:"⚠️ Hati-hati token palsu.",networkText:"Connect wallet dulu biar link memakai alamat wallet kamu.",copyMyLink:"📋 Salin Link Saya",officialContracts:"🔎 Kontrak Resmi SRNK",copy:"📋 Salin",dontSend:"⚠️ Jangan kirim POL / SRNK manual.",footText:"Token SRENIKA di jaringan Polygon 🙏",rewardTitle:"🎁 Reward Komunitas",rewardWarn:"⚠️ SRNK tidak menjanjikan keuntungan pasti. Harga bisa naik turun.",publicSale:"Penjualan Publik",swapReserve:"Cadangan Swap / Likuiditas",communityAirdrop:"Komunitas & Airdrop",teamLocked:"Tim (Dikunci)",projectReserve:"Cadangan Proyek",taskBuy:"Beli SRNK pertama kali",taskInvite:"Ajak teman pakai link kamu",taskInviteSub:"+500 SRNK / teman yang beli",taskShare:"Share SRNK ke Facebook / Telegram",failLoad:"Gagal memuat, refresh",youReceive:"Kamu terima",estimateReceive:"Perkiraan terima",copied:"Disalin",copyManual:"Salin manual:",connecting:"Menghubungkan...",connectNotReady:"Buka website ini di browser wallet (MetaMask/Trust/TokenPocket), lalu Connect.",failConnect:"Gagal connect: ",cancelled:"Dibatalkan di wallet.",insufficientPol:"Saldo POL tidak cukup + gas fee.",txSentCheck:"Transaksi terkirim, cek riwayat wallet.",failed:"Gagal: ",fillPol:"Isi jumlah POL dulu, contoh 0.01",fillBot:"Isi jumlah SRNK dulu",confirmWallet:"Konfirmasi di wallet...",processing:"Memproses...",sent:"Terkirim",buySuccess:"Berhasil! SRNK masuk wallet.",sellSuccess:"Berhasil! POL masuk wallet.",insufficientBot:"Saldo SRNK tidak cukup.",approveStep:"1/2 setujui token...",sellStep:"2/2 konfirmasi penjualan...",sellNow:"Jual Sekarang",openInWallet:"Buka di browser MetaMask/Trust/TokenPocket",polygonActive:"Polygon aktif",tokenAdded:"SRNK ditambahkan",fromLink:"Kamu datang dari link: ",failChart:"Gagal memuat chart SRNK",amountPol:"Jumlah POL, contoh 0.01",amountBot:"Jumlah SRNK, contoh 10000",hours24:"24 jam",swapClosed:"SWAP DITUTUP"}};
+LANG.zh=LANG.en;LANG.ms=LANG.id;LANG.vi=LANG.en;
 let curLang=localStorage.getItem("srnk_lang")||"en";
 function t(k){return (LANG[curLang]&&LANG[curLang][k])||LANG.en[k]||k}
 function setLang(l){curLang=l;localStorage.setItem("srnk_lang",l);document.documentElement.lang=l;
@@ -162,7 +165,7 @@ let sChart,sSeries,sVolume,sTimer,sAktif=false,sTf='15m';
 function gantiChart(s,b){document.querySelectorAll('.chartBtn:not(.tfBtn)').forEach(x=>x.classList.remove('aktif'));if(b)b.classList.add('aktif');sAktif=s==='SRNK';chart.style.display=sAktif?'none':'block';chartSrnk.style.display=sAktif?'block':'none';srnkHeader.style.display=sAktif?'block':'none';clearInterval(sTimer);if(sAktif)return mulaiChart();chart.innerHTML='';new TradingView.widget({container_id:'chart',symbol:s,interval:'15',theme:'dark',style:'1',locale:curLang==='zh'?'zh_CN':curLang,autosize:true,allow_symbol_change:false,hide_top_toolbar:true,hide_legend:true,hide_side_toolbar:true})}
 function gantiTf(x,b){sTf=x;document.querySelectorAll('.tfBtn').forEach(y=>y.classList.remove('aktif'));b.classList.add('aktif');clearInterval(sTimer);mulaiChart()}
 async function mulaiChart(){const el=chartSrnk;
-if(!sChart){sChart=LightweightCharts.createChart(el,{layout:{background:{color:'#020617'},textColor:'#c7dff5',attributionLogo:false},grid:{vertLines:{color:'#12263a'},horzLines:{color:'#12263a'}},timeScale:{timeVisible:true},width:el.clientWidth,height:260});
+if(!sChart){sChart=LightweightCharts.createChart(el,{layout:{background:{color:'#0d0900'},textColor:'#f3e2b3',attributionLogo:false},grid:{vertLines:{color:'#2a1f05'},horzLines:{color:'#2a1f05'}},timeScale:{timeVisible:true},width:el.clientWidth,height:260});
 sSeries=sChart.addCandlestickSeries({upColor:'#00e676',downColor:'#ff5252',wickUpColor:'#00e676',wickDownColor:'#ff5252',borderVisible:false,lastValueVisible:false,priceLineVisible:false,priceFormat:{type:'price',precision:6,minMove:1e-6}});
 sVolume=sChart.addHistogramSeries({priceFormat:{type:'volume'},priceScaleId:'',lastValueVisible:false,priceLineVisible:false});
 sChart.priceScale('').applyOptions({scaleMargins:{top:.82,bottom:0}})}
@@ -186,6 +189,15 @@ const RPCS=["https://polygon.drpc.org","https://polygon.llamarpc.com","https://p
 let signer,account,rawProvider,decimals=18;
 const fmt=n=>Number(n).toLocaleString("en-US"),$=i=>document.getElementById(i);
 async function salin(x){try{await navigator.clipboard.writeText(x);alert(t("copied"))}catch(e){prompt(t("copyManual"),x)}}
+function getInjected(){
+  const list=[];
+  if(window.ethereum&&window.ethereum.providers)list.push.apply(list,window.ethereum.providers);
+  if(window.ethereum)list.push(window.ethereum);
+  if(window.trustwallet&&window.trustwallet.ethereum)list.push(window.trustwallet.ethereum);
+  if(window.okxwallet)list.push(window.okxwallet);
+  if(window.bitkeep&&window.bitkeep.ethereum)list.push(window.bitkeep.ethereum);
+  return list.find(p=>p&&typeof p.request==="function"&&p.selectedAddress)||list.find(p=>p&&typeof p.request==="function")||null;
+}
 function ethCall(to,data){return Promise.any(RPCS.map(u=>fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(5000),body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_call",params:[{to,data},"latest"]})}).then(r=>r.json()).then(j=>{if(!j.result||j.result=="0x")throw 0;return BigInt(j.result)})))}
 async function ambilHargaPol(){try{const[a,b]=await Promise.all([fetch("https://api.binance.com/api/v3/ticker/24hr?symbol=POLUSDT"),fetch("https://api.binance.com/api/v3/ticker/price?symbol=USDTIDR")]);
 const d=await a.json(),pol=+d.lastPrice,kurs=+(await b.json()).price,pc=+d.priceChangePercent;if(!pol||!kurs)throw 0;
@@ -205,26 +217,40 @@ $("buyBtn").disabled=!swapBuka;$("sellBtn").disabled=!swapBuka;
 ambilHargaPol();estimate();hitungJual()}
 function estimate(){const a=parseFloat($("amount").value||0);$("estimate").textContent=a>0?t("estimateReceive")+" "+fmt(a*RATE)+" SRNK":""}
 $("amount").addEventListener("input",estimate);
-async function ensurePolygon(){if(!rawProvider?.request)return;try{await rawProvider.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]})}
-catch(e){if(e.code==4902)await rawProvider.request({method:"wallet_addEthereumChain",params:[{chainId:"0x89",chainName:"Polygon Mainnet",nativeCurrency:{name:"POL",symbol:"POL",decimals:18},rpcUrls:["https://polygon-rpc.com"],blockExplorerUrls:["https://polygonscan.com"]}]})}}
+async function ensurePolygon(){
+  if(!rawProvider||!rawProvider.request)throw new Error(t("openInWallet"));
+  try{await rawProvider.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]})}
+  catch(e){
+    if(e.code===4902||/Unrecognized chain|not.*added/i.test(e.message||"")){
+      await rawProvider.request({method:"wallet_addEthereumChain",params:[{chainId:"0x89",chainName:"Polygon Mainnet",nativeCurrency:{name:"POL",symbol:"POL",decimals:18},rpcUrls:["https://polygon-rpc.com"],blockExplorerUrls:["https://polygonscan.com"]}]});
+    }else if(e.code===4001){throw new Error(t("cancelled"))}
+  }
+  const chainId=await rawProvider.request({method:"eth_chainId"});
+  if(chainId!=="0x89")throw new Error("Polygon Mainnet");
+}
 async function refreshBalance(){if(!signer||!account)return;
 try{const tk=new ethers.Contract(TOKEN,tokenAbi,signer);decimals=await tk.decimals();
 $("balance").textContent=fmt(ethers.formatUnits(await tk.balanceOf(account),decimals))}catch(e){}
 try{$("polBalance").textContent=Number(ethers.formatEther(await signer.provider.getBalance(account))).toFixed(4)}catch(e){$("polBalance").textContent="-"}}
 async function connect(){const btn=$("connectBtn");try{btn.disabled=true;btn.textContent=t("connecting");
-rawProvider=window.ethereum||null;
-if(!rawProvider){if(!window.connectThirdweb)throw new Error(t("connectNotReady"));rawProvider=await window.connectThirdweb()}
-await new ethers.BrowserProvider(rawProvider).send("eth_requestAccounts",[]);await ensurePolygon();
+rawProvider=getInjected();
+if(!rawProvider)throw new Error(t("connectNotReady"));
+const acc=await rawProvider.request({method:"eth_requestAccounts"});
+if(!acc||!acc[0])throw new Error(t("connectNotReady"));
+await ensurePolygon();
 signer=await new ethers.BrowserProvider(rawProvider).getSigner();account=await signer.getAddress();
 btn.textContent="✅ "+account.slice(0,6)+"..."+account.slice(-4);
 const link=location.origin+location.pathname+"?ref="+account;$("linkSaya").textContent=link;
 $("shareWa").href="https://wa.me/?text="+encodeURIComponent(link);
 $("shareTg").href="https://t.me/share/url?url="+encodeURIComponent(link);
+if(rawProvider.on&&!rawProvider._srnkBound){rawProvider._srnkBound=true;
+rawProvider.on("accountsChanged",function(a){if(a&&a[0])location.reload()});
+rawProvider.on("chainChanged",function(){location.reload()});}
 await refreshBalance();load();return true;
 }catch(e){btn.textContent="Connect Wallet";const m=e.shortMessage||e.message||"";
-if(!m.includes("rejected")&&!m.includes("denied"))alert(t("failConnect")+m);return false}finally{btn.disabled=false}}
+if(e.code!==4001&&!m.includes("rejected")&&!m.includes("denied"))alert(t("failConnect")+m);return false}finally{btn.disabled=false}}
 function pesanError(e){const m=e.reason||e.shortMessage||e.message||"";
-if(m.includes("rejected")||m.includes("denied"))return t("cancelled");
+if(e.code===4001||m.includes("rejected")||m.includes("denied"))return t("cancelled");
 if(m.includes("insufficient funds"))return t("insufficientPol");
 if(m.includes("coalesce"))return t("txSentCheck");return t("failed")+m}
 async function buy(){const st=$("status"),btn=$("buyBtn");try{const j=$("amount").value;
@@ -250,14 +276,13 @@ st.innerHTML=t("sent")+': <a target="_blank" href="https://polygonscan.com/tx/'+
 await tx.wait();st.textContent=t("sellSuccess");await refreshBalance();load();
 }catch(e){st.textContent=pesanError(e);if((e.message||"").includes("coalesce"))setTimeout(refreshBalance,5000)}
 finally{btn.disabled=!swapBuka;btn.textContent=t("sellNow")}}
-async function addPolygon(){if(!window.ethereum)return alert(t("openInWallet"));rawProvider=window.ethereum;await ensurePolygon();alert(t("polygonActive"))}
-async function addToken(){if(!window.ethereum)return alert(t("openInWallet"));rawProvider=window.ethereum;await ensurePolygon();
-if(await window.ethereum.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:TOKEN,symbol:"SRNK",decimals:18,image:location.origin+location.pathname.replace("index.html","")+"IMG-20261225-WA0021.webp"}}}))alert(t("tokenAdded"))}
-if(window.ethereum){window.ethereum.on?.("accountsChanged",()=>location.reload());window.ethereum.on?.("chainChanged",()=>location.reload())}
+async function addPolygon(){rawProvider=getInjected();if(!rawProvider)return alert(t("openInWallet"));await ensurePolygon();alert(t("polygonActive"))}
+async function addToken(){rawProvider=getInjected();if(!rawProvider)return alert(t("openInWallet"));await ensurePolygon();
+if(await rawProvider.request({method:"wallet_watchAsset",params:{type:"ERC20",options:{address:TOKEN,symbol:"SRNK",decimals:18,image:location.origin+location.pathname.replace("index.html","")+"banner.png"}}}))alert(t("tokenAdded"))}
 const urlWeb=location.origin+location.pathname;
 $("btnMm").href="https://metamask.app.link/dapp/"+location.host+location.pathname;
-$("btnTrust").href="intent://open_url?coin_id=966&url="+encodeURIComponent(urlWeb)+"#Intent;scheme=trust;package=com.wallet.crypto.trustapp;end";
-$("btnTp").href="intent://dapp?params="+encodeURIComponent(JSON.stringify({url:urlWeb}))+"#Intent;scheme=tp;package=vip.mytokenpocket;end";
+$("btnTrust").href="https://link.trustwallet.com/open_url?coin_id=966&url="+encodeURIComponent(urlWeb);
+$("btnTp").href="https://www.tokenpocket.pro/en/download/app";
 $("linkSaya").textContent=urlWeb;
 $("shareWa").href="https://wa.me/?text="+encodeURIComponent(location.href);
 $("shareTg").href="https://t.me/share/url?url="+encodeURIComponent(location.href);
@@ -265,12 +290,6 @@ document.getElementById("langSelect").value=curLang;
 setLang(curLang);
 gantiChart('BINANCE:POLUSDT',document.querySelector('.chartBtn.aktif'));
 load();setInterval(load,60000);setInterval(ambilHargaPol,5000);
+(async function(){const inj=getInjected();if(!inj)return;try{const acc=await inj.request({method:"eth_accounts"});if(acc&&acc[0])connect()}catch(e){}})();
 </script>
-<script type="module">
-import{createThirdwebClient}from"https://esm.sh/thirdweb@5";
-import{createWallet,EIP1193}from"https://esm.sh/thirdweb@5/wallets";
-import{polygon}from"https://esm.sh/thirdweb@5/chains";
-const client=createThirdwebClient({clientId:"f43ae8f9ed195d5e00a6c6eb7e6940ba"});
-window.connectThirdweb=async()=>{for(let i=0;i<2;i++){try{Object.keys(localStorage).filter(k=>/walletconnect|wc@|thirdweb/i.test(k)).forEach(k=>localStorage.removeItem(k));const w=createWallet("io.metamask");await w.connect({client,chain:polygon,walletConnect:{optionalChains:[polygon]}});return EIP1193.toProvider({wallet:w,chain:polygon,client})}catch(e){if(i||!/UNIQUE|ProposalDao/i.test(e.message||""))throw e;await new Promise(r=>setTimeout(r,1000))}}};
-</script><script>const h=document.querySelector(".hero");h.src="banner.png";h.style.maxHeight="none";h.style.objectFit="contain";document.querySelector(".logo").src="banner.png";document.querySelector(".tengah img").src="banner.png";const p=[...document.querySelectorAll("*")].find(e=>e.children.length==0&&e.textContent.includes("POL live"));if(p){p.style.fontSize="22px";p.style.fontWeight="bold";p.style.color="#f5c542";}
-</script></body></html>
+</body></html>
